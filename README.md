@@ -2,6 +2,7 @@
 
 ## Requirements
 
+* Docker Desktop
 * Python 3.11+
 * pip
 
@@ -185,6 +186,11 @@ Run all tests:
 
 ```bash
 pytest
+```
+Run specific test for service function of the project in docker container
+
+```bash
+docker exec -it fastapi_quiz_app pytest -v
 ```
 
 ---

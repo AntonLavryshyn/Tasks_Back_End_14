@@ -9,6 +9,10 @@ from core.logger import logger
 # importing ...
 from fastapi.middleware.cors import CORSMiddleware
 import uvicorn
+import logging
+
+# importing routes
+from app.routes.user import router as user_router
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -48,6 +52,7 @@ async def lifespan(app: FastAPI):
 
 # Passing lifespan to app
 app = FastAPI(lifespan=lifespan)
+app.include_router(user_router)
 
 origins = [
     "http://localhost",
